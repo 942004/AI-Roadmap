@@ -70,14 +70,12 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
       </div>
       <div className="flex items-center gap-2">
         {isLeaf && (
-           <Link href={`/learn/${encodeURIComponent(item.text)}`} passHref>
-             <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
-                <a>
-                    <BookOpen className="h-4 w-4" />
-                    <span className="sr-only">Learn more about {item.text}</span>
-                </a>
-             </Button>
-           </Link>
+           <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
+             <Link href={`/learn/${encodeURIComponent(item.text)}`}>
+                <BookOpen className="h-4 w-4" />
+                <span className="sr-only">Learn more about {item.text}</span>
+             </Link>
+           </Button>
         )}
         <a 
           href={`https://www.google.com/search?q=learn+${encodeURIComponent(item.text)}`} 
