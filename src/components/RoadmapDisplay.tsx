@@ -1,22 +1,13 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent } from '@/components/ui/card';
-import { ExternalLink, CheckCircle2, Circle, ArrowRight, BookOpen, Loader2 } from 'lucide-react';
+import { ExternalLink, CheckCircle2, Circle, ArrowRight, BookOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from './ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import { getLearningResourceAction } from '@/app/actions';
-
 
 interface RoadmapItem {
   id: string;
@@ -55,61 +46,6 @@ const parseRoadmapText = (text: string): RoadmapItem[] => {
   return root.children;
 };
 
-const LearningResourceDialog = ({ topic }: { topic: string }) => {
-  const [description, setDescription] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const { toast } = useToast();
-
-  const fetchDescription = async () => {
-    if (description) return; // Don't fetch if we already have it
-    setIsLoading(true);
-    try {
-      const result = await getLearningResourceAction({ topic });
-      setDescription(result.description);
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: 'Could not load the learning resource. Please try again.',
-      });
-      setIsOpen(false); // Close dialog on error
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => fetchDescription()}>
-            <BookOpen className="h-4 w-4" />
-            <span className="sr-only">Learn more about {topic}</span>
-        </Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{topic}</DialogTitle>
-          <DialogDescription>
-            A detailed guide to help you master this skill.
-          </DialogDescription>
-        </DialogHeader>
-        {isLoading ? (
-          <div className="flex items-center justify-center p-8">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          </div>
-        ) : (
-          <div className="prose prose-sm max-h-[60vh] overflow-y-auto whitespace-pre-wrap">
-            {description}
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
-};
-
-
 const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; progress: Record<string, boolean>; onToggle: (id: string, text: string) => void; isLast: boolean }) => {
   const isCompleted = progress[item.id];
   const isLeaf = item.children.length === 0;
@@ -133,7 +69,16 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
         </label>
       </div>
       <div className="flex items-center gap-2">
-        {isLeaf && <LearningResourceDialog topic={item.text} />}
+        {isLeaf && (
+           <Link href={`/learn/${encodeURIComponent(item.text)}`} passHref>
+             <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
+                <a>
+                    <BookOpen className="h-4 w-4" />
+                    <span className="sr-only">Learn more about {item.text}</span>
+                </a>
+             </Button>
+           </Link>
+        )}
         <a 
           href={`https://www.google.com/search?q=learn+${encodeURIComponent(item.text)}`} 
           target="_blank" 
