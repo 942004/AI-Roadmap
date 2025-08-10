@@ -1,9 +1,9 @@
 'use server';
 
 /**
- * @fileOverview Generates a detailed description for a learning topic.
+ * @fileOverview Generates a detailed description and a list of resources for a learning topic.
  *
- * - getLearningResource - A function that generates the description.
+ * - getLearningResource - A function that generates the description and resources.
  * - GetLearningResourceInput - The input type for the getLearningResource function.
  * - GetLearningResourceOutput - The return type for the getLearningResource function.
  */
@@ -17,8 +17,17 @@ const GetLearningResourceInputSchema = z.object({
 
 export type GetLearningResourceInput = z.infer<typeof GetLearningResourceInputSchema>;
 
+const ResourceSchema = z.object({
+  type: z.string().describe('The type of the resource, e.g., "Official", "Video", "Course", "Feed", "Article".'),
+  title: z.string().describe('The title of the resource.'),
+  url: z.string().describe('The URL for the resource.'),
+  discount: z.string().optional().describe('A discount for the resource, if applicable (e.g., "20% Off").'),
+});
+
 const GetLearningResourceOutputSchema = z.object({
   description: z.string().describe('A detailed description of the learning topic.'),
+  freeResources: z.array(ResourceSchema).describe('A list of free learning resources.'),
+  premiumResources: z.array(ResourceSchema).describe('A list of premium learning resources.'),
 });
 
 export type GetLearningResourceOutput = z.infer<typeof GetLearningResourceOutputSchema>;
@@ -31,11 +40,13 @@ const prompt = ai.definePrompt({
   name: 'getLearningResourcePrompt',
   input: {schema: GetLearningResourceInputSchema},
   output: {schema: GetLearningResourceOutputSchema},
-  prompt: `You are an expert educator and career coach. Your goal is to provide a clear, concise, and helpful description for a given learning topic to help someone on their career path.
+  prompt: `You are an expert educator and career coach. Your goal is to provide a clear, concise, and helpful description for a given learning topic, along with a curated list of high-quality learning resources.
 
-Provide a detailed description for learning the following topic: {{{topic}}}.
-
-Explain the core concepts, why it's important for their career, and a brief overview of what they should focus on. Keep it to 2-3 paragraphs.`,
+For the topic "{{{topic}}}":
+1.  Provide a detailed description. Explain the core concepts, why it's important for their career, and a brief overview of what they should focus on. Keep it to 2-3 paragraphs.
+2.  Find 3-5 high-quality FREE learning resources. These can be official documentation, popular video tutorials, crash courses, or top articles/feeds. For each, specify the type, title, and a direct URL. Do not use markdown for links.
+3.  Find 1-2 high-quality PREMIUM learning resources. These are typically paid courses from reputable platforms. For each, specify the type, title, and a direct URL. If you know of a common discount, include it. Do not use markdown for links.
+`,
 });
 
 const getLearningResourceFlow = ai.defineFlow(
