@@ -50,6 +50,23 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isCompleted = progress[item.id];
   const isLeaf = item.children.length === 0;
 
+  const renderTextWithMarkdown = (text: string) => {
+    // This regex looks for text between double asterisks (e.g., **bold text**)
+    const parts = text.split(/(\*\*.*?\*\*)/g);
+    return parts.map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        // Render bold text
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      // Render normal text
+      return part;
+    });
+  };
+
+  const cleanTextForLinks = (text:string) => {
+    return text.replace(/\*\*/g, '');
+  }
+
   const cardContent = (
     <CardContent className="p-4 flex items-center justify-between">
       <div className="flex items-center space-x-3">
@@ -65,20 +82,20 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
           isCompleted ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Circle className="h-5 w-5 text-muted-foreground" />
         )}
         <label htmlFor={item.id} className={cn("font-medium", isCompleted ? "line-through text-muted-foreground" : "text-card-foreground")}>
-          {item.text}
+          {renderTextWithMarkdown(item.text)}
         </label>
       </div>
       <div className="flex items-center gap-2">
         {isLeaf && (
            <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
-             <Link href={`/learn/${encodeURIComponent(item.text)}`}>
+             <Link href={`/learn/${encodeURIComponent(cleanTextForLinks(item.text))}`}>
                 <BookOpen className="h-4 w-4" />
                 <span className="sr-only">Learn more about {item.text}</span>
              </Link>
            </Button>
         )}
         <a 
-          href={`https://www.google.com/search?q=learn+${encodeURIComponent(item.text)}`} 
+          href={`https://www.google.com/search?q=learn+${encodeURIComponent(cleanTextForLinks(item.text))}`} 
           target="_blank" 
           rel="noopener noreferrer" 
           className="text-muted-foreground hover:text-primary transition-colors"
@@ -155,7 +172,7 @@ export default function RoadmapDisplay({ roadmapText }: { roadmapText: string })
 
       toast({
           title: `+${xpGain} XP!`,
-          description: `You've completed: ${text}`,
+          description: `You've completed: ${text.replace(/\*\*/g, '')}`,
       });
     }
   };
