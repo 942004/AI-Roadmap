@@ -44,8 +44,8 @@ const prompt = ai.definePrompt({
 
 For the topic "{{{topic}}}":
 1.  Provide a detailed description. Explain the core concepts, why it's important for their career, and a brief overview of what they should focus on. Keep it to 2-3 paragraphs.
-2.  Find 3-5 high-quality FREE learning resources. These can be official documentation, popular video tutorials, crash courses, or top articles/feeds. For each, specify the type, title, and a direct URL. Do not use markdown for links.
-3.  Find 1-2 high-quality PREMIUM learning resources. These are typically paid courses from reputable platforms. For each, specify the type, title, and a direct URL. If you know of a common discount, include it. Do not use markdown for links.
+2.  Find 3-5 high-quality FREE learning resources. These can be official documentation, popular video tutorials, crash courses, or top articles/feeds. For each, specify the type, title, and a direct URL. **IMPORTANT**: To avoid broken links, construct the URL as a Google search query like this: \`https://www.google.com/search?q=learn+<topic>+<resource+title>\`. Do not invent or hallucinate direct URLs.
+3.  Find 1-2 high-quality PREMIUM learning resources. These are typically paid courses from reputable platforms. For each, specify the type, title, and a direct URL. Just as with free resources, construct the URL as a Google search query. If you know of a common discount, include it.
 `,
 });
 
