@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import { getLearningResourceAction } from '@/app/actions';
 import type { GetLearningResourceOutput } from '@/ai/flows/get-learning-resource';
@@ -44,6 +44,8 @@ export default function LearnTopicPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const stableToast = useCallback(toast, []);
+
   useEffect(() => {
     const topicParam = params.topic;
     if (typeof topicParam === 'string') {
@@ -59,7 +61,7 @@ export default function LearnTopicPage() {
         } catch (err) {
           console.error(err);
           setError('Failed to load learning resource.');
-          toast({
+          stableToast({
             variant: 'destructive',
             title: 'Uh oh! Something went wrong.',
             description: 'Could not load the learning resource. Please try again later.',
@@ -71,7 +73,7 @@ export default function LearnTopicPage() {
 
       fetchDescription();
     }
-  }, [params.topic, toast]);
+  }, [params.topic, stableToast]);
   
   const renderContent = () => {
     if (isLoading) {
