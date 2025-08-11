@@ -45,7 +45,7 @@ const prompt = ai.definePrompt({
 For the topic "{{{topic}}}":
 1.  Provide a detailed description. Explain the core concepts, why it's important for their career, and a brief overview of what they should focus on. Keep it to 2-3 paragraphs.
 2.  Find 3-5 high-quality FREE learning resources. These can be official documentation, popular video tutorials, crash courses, or top articles/feeds. For each, specify the type, title, and a direct URL. **IMPORTANT**: Prioritize official websites (e.g., react.dev, nodejs.org). If you cannot find a stable, direct URL, construct a Google search query as a fallback: \`https://www.google.com/search?q=learn+<topic>+<resource+title>\`. Do not invent or hallucinate direct URLs.
-3.  Find 1-2 high-quality PREMIUM learning resources. These are typically paid courses from reputable platforms. For each, specify the type, title, and construct the URL as a Google search query to avoid broken links. If you know of a common discount, include it.
+3.  Find at least 5 high-quality PREMIUM learning resources. These are typically paid courses from reputable platforms like Udemy, Coursera, or Pluralsight. For each, specify the type, title, and a direct URL. If you know of a common discount, include it. As a last resort, if you cannot find a stable, direct URL, construct a Google search query.
 `,
 });
 
