@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { BookOpen, AlertTriangle, Link as LinkIcon, Star, Heart, FileText, Video, Rss } from 'lucide-react';
+import { BookOpen, AlertTriangle, Link as LinkIcon, Star, Heart, FileText, Video, Rss, Award } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 type Resource = GetLearningResourceOutput['freeResources'][0];
@@ -19,12 +19,13 @@ const ResourceIcon = ({ type }: { type: string }) => {
   if (normalizedType.includes('official')) return <FileText className="h-4 w-4" />;
   if (normalizedType.includes('feed')) return <Rss className="h-4 w-4" />;
   if (normalizedType.includes('course')) return <BookOpen className="h-4 w-4" />;
+  if (normalizedType.includes('certification')) return <Award className="h-4 w-4" />;
   return <LinkIcon className="h-4 w-4" />;
 };
 
 const ResourceLink = ({ resource }: { resource: Resource }) => (
   <div className="flex items-center gap-4 py-3">
-     <div className="flex items-center gap-2 w-24">
+     <div className="flex items-center gap-2 w-32">
         <ResourceIcon type={resource.type} />
         <Badge variant="secondary">{resource.type}</Badge>
       </div>
@@ -129,7 +130,7 @@ export default function LearnTopicPage() {
           </div>
           
           {data.freeResources?.length > 0 && (
-            <>
+            <div className="mt-12">
               <div className="flex items-center gap-2 mb-4">
                 <Heart className="h-6 w-6 text-green-500" />
                 <h3 className="text-xl font-bold text-foreground">Free Resources</h3>
@@ -138,7 +139,7 @@ export default function LearnTopicPage() {
               <div className="divide-y divide-border">
                 {data.freeResources.map(res => <ResourceLink key={res.url} resource={res} />)}
               </div>
-            </>
+            </div>
           )}
 
            {data.premiumResources?.length > 0 && (
@@ -152,6 +153,19 @@ export default function LearnTopicPage() {
                 {data.premiumResources.map(res => <ResourceLink key={res.url} resource={res} />)}
               </div>
               <p className="text-xs text-muted-foreground mt-4 italic">Note: Premium resources may require a subscription or purchase. Discounts are subject to change.</p>
+            </div>
+          )}
+
+          {data.certifications?.length > 0 && (
+            <div className="mt-12">
+              <div className="flex items-center gap-2 mb-4">
+                <Award className="h-6 w-6 text-blue-500" />
+                <h3 className="text-xl font-bold text-foreground">Certifications</h3>
+              </div>
+              <Separator />
+              <div className="divide-y divide-border">
+                {data.certifications.map(res => <ResourceLink key={res.url} resource={res} />)}
+              </div>
             </div>
           )}
 
