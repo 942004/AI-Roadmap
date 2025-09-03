@@ -51,7 +51,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isLeaf = item.children.length === 0;
 
   const renderTextWithMarkdown = (text: string) => {
-    const boldRegex = /Phase\s\d+:/gi;
+    const boldRegex = /Phase\s\d+:|Ongoing:|Goals:|Skills to Acquire\/Improve:|Skills:/gi;
     if (text.match(boldRegex)) {
         return <strong>{text.replace(/[*#]/g, '').trim()}</strong>;
     }
@@ -167,7 +167,7 @@ export default function RoadmapDisplay({ roadmapText }: { roadmapText: string })
 
       toast({
           title: `+${xpGain} XP!`,
-          description: `You've completed: ${text.replace(/[*]|Phase\s\d+:|Ongoing:|Goals:|Skills:/gi, '').trim()}`,
+          description: `You've completed: ${text.replace(/[*#]|Phase\s\d+:|Ongoing:|Goals:|Skills to Acquire\/Improve:|Skills:/gi, '').trim()}`,
       });
     }
   };
