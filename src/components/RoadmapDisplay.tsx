@@ -51,21 +51,18 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isLeaf = item.children.length === 0;
 
   const renderTextWithMarkdown = (text: string) => {
-    const parts = text.split(/(\*\*.*?\*\*)/g);
-    return parts.map((part, index) => {
-      if (part.startsWith('**') && part.endsWith('**')) {
-        let content = part.slice(2, -2);
-        const phaseMatch = content.match(/^(Phase\s\d+:|Ongoing:)/i);
-        if (phaseMatch) {
-            return <strong key={index}>{content}</strong>
-        }
-        return <strong key={index}>{content}</strong>;
-      }
-       if (part.match(/^(Phase\s\d+:|Ongoing:)/i)) {
-        return <strong key={index}>{part}</strong>;
-      }
-      return part;
-    });
+    const cleanText = text.replace(/\*\*/g, '');
+    const parts = cleanText.split(/^(Phase\s\d+:|Ongoing:)/i);
+    
+    if (parts.length > 1) {
+      return (
+        <>
+          <strong>{parts[1]}</strong>
+          {parts[2]}
+        </>
+      );
+    }
+    return cleanText;
   };
 
   const cleanTextForLinks = (text:string) => {
