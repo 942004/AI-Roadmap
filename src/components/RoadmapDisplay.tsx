@@ -51,7 +51,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isLeaf = item.children.length === 0;
 
   const renderTextWithMarkdown = (text: string) => {
-    const cleanText = text.replace(/\*\*/g, '');
+    const cleanText = text.replace(/[*]/g, '');
     const parts = cleanText.split(/^(Phase\s\d+:|Ongoing:)/i);
     
     if (parts.length > 1) {
@@ -66,7 +66,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   };
 
   const cleanTextForLinks = (text:string) => {
-    return text.replace(/\*\*|Phase\s\d+:|Ongoing:/gi, '').trim();
+    return text.replace(/[*]|Phase\s\d+:|Ongoing:/gi, '').trim();
   }
 
   const cardContent = (
@@ -174,7 +174,7 @@ export default function RoadmapDisplay({ roadmapText }: { roadmapText: string })
 
       toast({
           title: `+${xpGain} XP!`,
-          description: `You've completed: ${text.replace(/\*\*|Phase\s\d+:|Ongoing:/gi, '').trim()}`,
+          description: `You've completed: ${text.replace(/[*]|Phase\s\d+:|Ongoing:/gi, '').trim()}`,
       });
     }
   };
