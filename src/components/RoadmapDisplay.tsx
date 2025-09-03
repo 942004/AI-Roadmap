@@ -84,7 +84,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
           isCompleted ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Circle className="h-5 w-5 text-muted-foreground" />
         )}
         <label htmlFor={item.id} className={cn("font-medium", isCompleted ? "line-through text-muted-foreground" : "text-card-foreground")}>
-          {renderTextWithMarkdown(item.text)}
+          {!isLeaf ? <strong>{renderTextWithMarkdown(item.text)}</strong> : renderTextWithMarkdown(item.text)}
         </label>
       </div>
       <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ export default function RoadmapDisplay({ roadmapText }: { roadmapText: string })
 
       toast({
           title: `+${xpGain} XP!`,
-          description: `You've completed: ${text.replace(/[*]|Phase\s\d+:|Ongoing:/gi, '').trim()}`,
+          description: `You've completed: ${text.replace(/[*]|Phase\s\d+:|Ongoing:|Goals:|Skills:/gi, '').trim()}`,
       });
     }
   };
