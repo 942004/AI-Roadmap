@@ -52,7 +52,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
 
   const renderTextWithMarkdown = (text: string) => {
     const cleanText = text.replace(/[*]/g, '');
-    const parts = cleanText.split(/^(Phase\s\d+:|Ongoing:)/i);
+    const parts = cleanText.split(/^(Phase\s\d+:|Ongoing:|Goals:|Skills:)/i);
     
     if (parts.length > 1) {
       return (
@@ -66,7 +66,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   };
 
   const cleanTextForLinks = (text:string) => {
-    return text.replace(/[*]|Phase\s\d+:|Ongoing:/gi, '').trim();
+    return text.replace(/[*]|Phase\s\d+:|Ongoing:|Goals:|Skills:/gi, '').trim();
   }
 
   const cardContent = (
