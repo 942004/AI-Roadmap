@@ -51,14 +51,18 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isLeaf = item.children.length === 0;
 
   const renderTextWithMarkdown = (text: string) => {
-    // This regex looks for "Phase X:", "Ongoing:", or "**bold text**"
-    const parts = text.split(/(Phase\s\d+:|Ongoing:|\*\*.*?\*\*)/gi);
+    const parts = text.split(/(\*\*.*?\*\*)/g);
     return parts.map((part, index) => {
-      if (part.match(/Phase\s\d+:/gi) || part.match(/Ongoing:/gi)) {
-        return <strong key={index}>{part}</strong>;
-      }
       if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={index}>{part.slice(2, -2)}</strong>;
+        let content = part.slice(2, -2);
+        const phaseMatch = content.match(/^(Phase\s\d+:|Ongoing:)/i);
+        if (phaseMatch) {
+            return <strong key={index}>{content}</strong>
+        }
+        return <strong key={index}>{content}</strong>;
+      }
+       if (part.match(/^(Phase\s\d+:|Ongoing:)/i)) {
+        return <strong key={index}>{part}</strong>;
       }
       return part;
     });
