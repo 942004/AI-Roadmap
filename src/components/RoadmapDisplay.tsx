@@ -29,10 +29,10 @@ const parseRoadmapText = (text: string): RoadmapItem[] => {
     else if (/^##\s/.test(trimmedLine)) level = 1;
     else if (/^###\s/.test(trimmedLine)) level = 2;
     else if (/^####\s/.test(trimmedLine)) level = 3;
-    else if (/^-\s/.test(trimmedLine)) level = 4;
+    else if (/^[-*]\s/.test(trimmedLine)) level = 4;
     else level = (line.match(/^\s*/) || [''])[0].length / 2 + 4;
 
-    const text = trimmedLine.replace(/^(#+\s*|-\s*)/, '');
+    const text = trimmedLine.replace(/^(#+\s*|[-*]\s*)/, '');
     const newItem: RoadmapItem = { id: `item-${index}`, text, level, children: [] };
 
     while (parentStack.length > 1 && level <= parentStack[parentStack.length - 1].level) {
