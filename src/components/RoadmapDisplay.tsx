@@ -51,11 +51,15 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isLeaf = item.children.length === 0;
 
   const renderTextWithMarkdown = (text: string) => {
-    return text.replace(/[*]/g, '');
+    const boldRegex = /Phase\s\d+:/gi;
+    if (text.match(boldRegex)) {
+        return <strong>{text.replace(/[*#]/g, '').trim()}</strong>;
+    }
+    return text.replace(/[*#]/g, '').trim();
   };
 
   const cleanTextForLinks = (text:string) => {
-    return text.replace(/[*]|Phase\s\d+:|Ongoing:|Goals:|Skills to Acquire\/Improve:|Skills:/gi, '').trim();
+    return text.replace(/[*#]|Phase\s\d+:|Ongoing:|Goals:|Skills to Acquire\/Improve:|Skills:/gi, '').trim();
   }
 
   const cardContent = (
@@ -73,7 +77,7 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
           isCompleted ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Circle className="h-5 w-5 text-muted-foreground" />
         )}
         <label htmlFor={item.id} className={cn("font-medium", isCompleted ? "line-through text-muted-foreground" : "text-card-foreground")}>
-          {!isLeaf ? <strong>{renderTextWithMarkdown(item.text)}</strong> : renderTextWithMarkdown(item.text)}
+          {renderTextWithMarkdown(item.text)}
         </label>
       </div>
       <div className="flex items-center gap-2">
