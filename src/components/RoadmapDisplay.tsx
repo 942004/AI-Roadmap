@@ -51,20 +51,21 @@ const RoadmapNode = ({ item, progress, onToggle, isLast }: { item: RoadmapItem; 
   const isLeaf = item.children.length === 0;
 
   const renderTextWithMarkdown = (text: string) => {
-    // This regex looks for text between double asterisks (e.g., **bold text**)
-    const parts = text.split(/(\*\*.*?\*\*)/g);
+    // This regex looks for "Phase X:" or "**bold text**"
+    const parts = text.split(/(Phase\s\d+:|\*\*.*?\*\*)/gi);
     return parts.map((part, index) => {
+      if (part.match(/Phase\s\d+:/gi)) {
+        return <strong key={index}>{part}</strong>;
+      }
       if (part.startsWith('**') && part.endsWith('**')) {
-        // Render bold text
         return <strong key={index}>{part.slice(2, -2)}</strong>;
       }
-      // Render normal text
       return part;
     });
   };
 
   const cleanTextForLinks = (text:string) => {
-    return text.replace(/\*\*/g, '');
+    return text.replace(/\*\*|Phase\s\d+:/gi, '').trim();
   }
 
   const cardContent = (
@@ -172,7 +173,7 @@ export default function RoadmapDisplay({ roadmapText }: { roadmapText: string })
 
       toast({
           title: `+${xpGain} XP!`,
-          description: `You've completed: ${text.replace(/\*\*/g, '')}`,
+          description: `You've completed: ${text.replace(/\*\*|Phase\s\d+:/gi, '').trim()}`,
       });
     }
   };
