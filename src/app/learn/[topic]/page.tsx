@@ -36,6 +36,24 @@ const ResourceLink = ({ resource }: { resource: Resource }) => (
   </div>
 );
 
+const ResourceList = ({ title, icon, resources, footerNote }: { title: string, icon: React.ReactNode, resources: Resource[], footerNote?: string }) => {
+  if (!resources || resources.length === 0) return null;
+  
+  return (
+    <div className="mt-12">
+      <div className="flex items-center gap-2 mb-4">
+        {icon}
+        <h3 className="text-xl font-bold text-foreground">{title}</h3>
+      </div>
+      <Separator />
+      <div className="divide-y divide-border">
+        {resources.map((res, index) => <ResourceLink key={res.url + index} resource={res} />)}
+      </div>
+      {footerNote && <p className="text-xs text-muted-foreground mt-4 italic">{footerNote}</p>}
+    </div>
+  )
+};
+
 
 export default function LearnTopicPage() {
   const params = useParams();
@@ -129,45 +147,24 @@ export default function LearnTopicPage() {
             {data.description}
           </div>
           
-          {data.freeResources?.length > 0 && (
-            <div className="mt-12">
-              <div className="flex items-center gap-2 mb-4">
-                <Heart className="h-6 w-6 text-green-500" />
-                <h3 className="text-xl font-bold text-foreground">Free Resources</h3>
-              </div>
-              <Separator />
-              <div className="divide-y divide-border">
-                {data.freeResources.map(res => <ResourceLink key={res.url} resource={res} />)}
-              </div>
-            </div>
-          )}
+          <ResourceList 
+            title="Free Resources"
+            icon={<Heart className="h-6 w-6 text-green-500" />}
+            resources={data.freeResources}
+          />
+          
+          <ResourceList 
+            title="Premium Resources"
+            icon={<Star className="h-6 w-6 text-yellow-500" />}
+            resources={data.premiumResources}
+            footerNote="Note: Premium resources may require a subscription or purchase. Discounts are subject to change."
+          />
 
-           {data.premiumResources?.length > 0 && (
-            <div className="mt-12">
-              <div className="flex items-center gap-2 mb-4">
-                <Star className="h-6 w-6 text-yellow-500" />
-                <h3 className="text-xl font-bold text-foreground">Premium Resources</h3>
-              </div>
-              <Separator />
-              <div className="divide-y divide-border">
-                {data.premiumResources.map(res => <ResourceLink key={res.url} resource={res} />)}
-              </div>
-              <p className="text-xs text-muted-foreground mt-4 italic">Note: Premium resources may require a subscription or purchase. Discounts are subject to change.</p>
-            </div>
-          )}
-
-          {data.certifications?.length > 0 && (
-            <div className="mt-12">
-              <div className="flex items-center gap-2 mb-4">
-                <Award className="h-6 w-6 text-blue-500" />
-                <h3 className="text-xl font-bold text-foreground">Certifications</h3>
-              </div>
-              <Separator />
-              <div className="divide-y divide-border">
-                {data.certifications.map(res => <ResourceLink key={res.url} resource={res} />)}
-              </div>
-            </div>
-          )}
+          <ResourceList 
+            title="Certifications"
+            icon={<Award className="h-6 w-6 text-blue-500" />}
+            resources={data.certifications}
+          />
 
         </CardContent>
       </Card>
