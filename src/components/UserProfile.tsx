@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/tooltip"
 
 export default function UserProfile() {
-  const [xp, setXp] = useState(0);
+  const [xp, setXp] = useState<number | null>(null);
 
   const updateXp = useCallback(() => {
     const storedXp = localStorage.getItem('userXP');
@@ -42,8 +42,8 @@ export default function UserProfile() {
         <Tooltip>
           <TooltipTrigger asChild>
             <div className="flex items-center space-x-2 bg-secondary py-2 px-4 rounded-full shadow-inner">
-              <Award className="h-5 w-5 text-primary" />
-              <span className="font-bold text-primary">{xp} XP</span>
+              <Award className="h-5 w-5 text-accent" />
+              <span className="font-bold text-foreground">{xp !== null ? `${xp} XP` : '0 XP'}</span>
             </div>
           </TooltipTrigger>
           <TooltipContent>
